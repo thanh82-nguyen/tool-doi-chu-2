@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Rewrite Tool</title>
+<style>
+body{
+    font-family:Arial,sans-serif;
+    max-width:900px;
+    margin:auto;
+    padding:15px;
+    background:#111;
+    color:#fff;
+}
+textarea{
+    width:100%;
+    height:220px;
+    padding:10px;
+    margin:10px 0;
+    border-radius:8px;
+    border:none;
+    box-sizing:border-box;
+}
+button{
+    padding:12px 20px;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    font-size:16px;
+}
+.slider{
+    width:100%;
+}
+.box{
+    background:#222;
+    padding:15px;
+    border-radius:10px;
+    margin:10px 0;
+}
+</style>
+</head>
+<body>
+<h2>Tool Viết Lại Văn Bản</h2>
+<div class="box">
+<label>Mức thay đổi: <span id="percent">50</span>%</label>
+<input class="slider" type="range" min="0" max="100" value="50" id="level">
+</div>
+<textarea id="input" placeholder="Nhập văn bản của bạn..."></textarea>
+
+Viết lại
+Copy
+
+<textarea id="output" readonly></textarea>
+<script>
+const level=document.getElementById("level");
+const percent=document.getElementById("percent");
+level.oninput=()=>{
+percent.innerText=level.value;
+};
+function rewriteText(){
+let text=document.getElementById("input").value;
+let p=parseInt(level.value);
+let result=text;
+if(p>=20){
+result=result.replace(/và/g,"cùng");
+result=result.replace(/nhưng/g,"tuy nhiên");
+}
+if(p>=40){
+result=result.replace(/rất/g,"vô cùng");
+result=result.replace(/đẹp/g,"xinh đẹp");
+}
+if(p>=60){
+result=result.replace(/buồn/g,"u sầu");
+result=result.replace(/vui/g,"hân hoan");
+}
+if(p>=80){
+result=result.replace(/yêu/g,"thương");
+result=result.replace(/nhớ/g,"hoài niệm");
+}
+document.getElementById("output").value=result;
+}
+function copyText(){
+navigator.clipboard.writeText(
+document.getElementById("output").value
+);
+alert("Đã copy!");
+}
+</script>
+</body>
+</html>
